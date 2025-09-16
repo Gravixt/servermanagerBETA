@@ -1,0 +1,209 @@
+{
+  "jars": {
+    "paper-1.8.8": {
+      "path": "templates/server-jars/paper-1.8.8-443.jar",
+      "url": "https://api.papermc.io/v2/projects/paper/versions/1.8.8/builds/445/downloads/paper-1.8.8-445.jar",
+      "javaVersion": 8,
+      "minMemory": "512M",
+      "maxMemory": "2G",
+      "flags": [
+        "-XX:+UseG1GC",
+        "-XX:G1HeapRegionSize=4M",
+        "-XX:+UnlockExperimentalVMOptions",
+        "-XX:+ParallelRefProcEnabled",
+        "-XX:+AlwaysPreTouch"
+      ]
+    },
+    "paper-1.20.4": {
+      "path": "templates/server-jars/paper-1.20.4-496.jar",
+      "url": "https://api.papermc.io/v2/projects/paper/versions/1.20.4/builds/496/downloads/paper-1.20.4-496.jar",
+      "javaVersion": 17,
+      "minMemory": "1G",
+      "maxMemory": "4G",
+      "flags": [
+        "-XX:+UseG1GC",
+        "-XX:G1HeapRegionSize=4M",
+        "-XX:+UnlockExperimentalVMOptions",
+        "-XX:+ParallelRefProcEnabled",
+        "-XX:+AlwaysPreTouch"
+      ]
+    },
+    "velocity": {
+      "path": "templates/server-jars/velocity-3.3.0.jar",
+      "url": "https://api.papermc.io/v2/projects/velocity/versions/3.3.0-SNAPSHOT/builds/365/downloads/velocity-3.3.0-SNAPSHOT-365.jar",
+      "javaVersion": 17,
+      "minMemory": "512M",
+      "maxMemory": "1G",
+      "flags": [
+        "-XX:+UseG1GC",
+        "-XX:G1HeapRegionSize=4M"
+      ]
+    }
+  },
+  "javaPaths": {
+    "8": "C:\\Program Files\\Java\\jdk1.8.0_202\\bin\\java.exe",
+    "17": "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+    "23": "C:\\Program Files\\Java\\jdk-23\\bin\\java.exe"
+  },
+  "paths": {
+    "templates": "./templates",
+    "configs": "./templates/configs",
+    "plugins": "./templates/plugins",
+    "servers": "./servers",
+    "logs": "./logs"
+  },
+  "proxy": {
+    "type": "velocity",
+    "enabled": true,
+    "jar": "velocity",
+    "port": 25565,
+    "autoStart": true,
+    "autoRestart": true,
+    "directory": "./servers/velocity",
+    "configTemplate": "velocity",
+    "plugins": [
+      "servermanager"
+    ]
+  },
+  "staticServers": {
+    "hub": {
+      "port": 25501,
+      "jar": "paper-1.8.8",
+      "configTemplate": "hub",
+      "autoStart": true,
+      "plugins": [
+        "core",
+        "hub"
+      ],
+      "description": "Main Hub Server",
+      "maxPlayers": 100
+    },
+    "limbo": {
+      "port": 25599,
+      "jar": "paper-1.8.8",
+      "configTemplate": "limbo",
+      "autoStart": false,
+      "plugins": [
+        "core"
+      ],
+      "description": "Fallback Limbo Server",
+      "maxPlayers": 50
+    }
+  },
+  "gameTemplates": {
+    "mini": {
+      "jar": "paper-1.8.8",
+      "configTemplate": "game",
+      "plugins": [
+        "core",
+        "minigame"
+      ],
+      "worldType": "void",
+      "maxPlayers": 16,
+      "gameConfig": {
+        "minPlayers": 2,
+        "maxPlayers": 16,
+        "startCountdown": 10,
+        "gameTime": 600
+      }
+    },
+    "bedwars": {
+      "jar": "paper-1.8.8",
+      "configTemplate": "game",
+      "plugins": [
+        "core",
+        "minigame",
+        "bedwars"
+      ],
+      "worldType": "void",
+      "maxPlayers": 16,
+      "gameConfig": {
+        "minPlayers": 2,
+        "maxPlayers": 16,
+        "teams": 4,
+        "startCountdown": 20,
+        "respawnTime": 5
+      }
+    },
+    "sumo": {
+      "jar": "paper-1.8.8",
+      "configTemplate": "game",
+      "plugins": [
+        "core",
+        "minigame",
+        "sumo"
+      ],
+      "worldType": "void",
+      "maxPlayers": 8,
+      "gameConfig": {
+        "minPlayers": 2,
+        "maxPlayers": 8,
+        "rounds": 3,
+        "roundTime": 120
+      }
+    },
+    "creative": {
+      "jar": "paper-1.20.4",
+      "configTemplate": "creative",
+      "plugins": [
+        "core",
+        "worldedit"
+      ],
+      "worldType": "flat",
+      "maxPlayers": 20
+    }
+  },
+  "dynamicServers": {
+    "startPort": 25601,
+    "maxServers": 20,
+    "defaultTemplate": "mini",
+    "shutdownEmpty": true,
+    "emptyTimeout": 300000,
+    "requestTimeout": 5000,
+    "healthCheckInterval": 10000
+  },
+  "pool": {
+    "enabled": true,
+    "minWarm": 2,
+    "maxWarm": 5,
+    "scaleUpThreshold": 0.8,
+    "scaleDownThreshold": 0.3,
+    "checkInterval": 30000
+  },
+  "ports": {
+    "apiPort": 3000,
+    "velocityPort": 25565
+  },
+  "redis": {
+    "enabled": true,
+    "host": "localhost",
+    "port": 6379,
+    "db": 0,
+    "keyPrefix": "mcserver:",
+    "channels": {
+      "serverRequest": "server:request",
+      "serverResponse": "server:response",
+      "serverConfig": "server:config",
+      "serverStatus": "server:status",
+      "playerTracking": "player:tracking"
+    }
+  },
+  "monitoring": {
+    "enabled": true,
+    "metricsInterval": 60000,
+    "logLevel": "info",
+    "logFile": "logs/server-manager.log"
+  },
+  "security": {
+    "apiKey": "bjcxM3N0cGthNm1mbTZ3dzZm",
+    "allowedIPs": [
+      "127.0.0.1",
+      "localhost"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "windowMs": 60000,
+      "maxRequests": 100
+    }
+  }
+}

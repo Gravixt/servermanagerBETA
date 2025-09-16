@@ -1,0 +1,27 @@
+config-version: 12
+settings:
+  save-user-cache-on-stop-only: false
+  bungeecord: true
+  late-bind: false
+  sample-count: 12
+  player-shuffle: 0
+  user-cache-size: 1000
+  moved-wrongly-threshold: 0.0625
+  moved-too-quickly-multiplier: 10.0
+  timeout-time: 60
+  restart-on-crash: false
+  restart-script: ./start.sh
+  netty-threads: 4
+world-settings:
+  default:
+    merge-radius:
+      item: 2.5
+      exp: 3.0
+    growth:
+      cactus-modifier: 100
+      cane-modifier: 100
+    entity-activation-range:
+      animals: 16
+      monsters: 24
+      raiders: 48
+      misc: 8
